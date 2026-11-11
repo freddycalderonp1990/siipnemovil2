@@ -97,7 +97,7 @@ dependencies:
   app_mi_upc:
     git:
       url: https://github.com/freddycalderonp1990/app_mi_upc.git
-      ref: 6.0.1
+      ref: 7.0.0
   #app_mi_upc:
    # git:
     #  url: https://github.com/freddycalderonp1990/app_mi_upc.git
