@@ -1,6 +1,6 @@
 import 'dart:io';
-
-import 'package:app_mi_upc/app_mi_upc.dart';
+//COMENTADO MI UPC
+//import 'package:app_mi_upc/app_mi_upc.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
@@ -80,8 +80,9 @@ void main() async {
   await dotenv.load(fileName: ".env");
   AppConfig.init();
 
-  AppRoutesMiUpc.setNameMenu(name: "Home");
-  AppRoutesMiUpc.setPageInicio(AppRoutes.SPLASH_APP);
+  //COMENTADO MI UPC
+  //AppRoutesMiUpc.setNameMenu(name: "Home");
+ // AppRoutesMiUpc.setPageInicio(AppRoutes.SPLASH_APP);
 
   try {
     ValidateSSL validateSSL = ValidateSSL();

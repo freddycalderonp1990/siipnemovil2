@@ -46,7 +46,8 @@ class HomePage extends GetView<HomeController> {
           titulo: "INGRESAR",
           icon: Icons.app_blocking,
           onPressed: () {
-            Get.offNamed(AppRoutesMiUpc.SPLASH);
+            //COMENTADO MI UPC
+           // Get.offNamed(AppRoutesMiUpc.SPLASH);
           },
         ),
         Expanded(child: SizedBox()),

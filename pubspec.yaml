@@ -49,6 +49,18 @@ dependencies:
   #shared_preferences: ^2.5.3 - lo trae desde el paquete de mi upp
   #END DEFAULF
 
+
+  #COMNETAR CUANDO UPC YA LAS TRAE
+  get: ^4.7.3
+  permission_handler: ^13.0.2
+  share_plus: ^13.3.1
+  awesome_dialog: ^3.3.0
+  local_auth: ^3.0.2
+  network_info_plus: ^8.2.1
+  url_launcher: ^6.3.2
+  package_info_plus: ^10.2.2
+  #END COMENTADAS
+
   audioplayers: ^6.8.1 # reproducir sonido
   vibration: ^3.2.1 #vibrar
 
@@ -89,15 +101,19 @@ dependencies:
   cryptography: ^2.9.0
 
 
+  #SEGURADIAS COMENTAR APP MI UPC Y LAS LIBREARIAS DE AQUI NO COMPILA EN IOS
+
+  root_jailbreak_detector: ^1.0.0
+
 
   api_provider:
     git:
       url: https://github.com/freddycalderonp1990/paquete_api_provider.git
       ref: 1.0.6
-  app_mi_upc:
-    git:
-      url: https://github.com/freddycalderonp1990/app_mi_upc.git
-      ref: 6.0.1
+  #app_mi_upc:
+  #  git:
+   #   url: https://github.com/freddycalderonp1990/app_mi_upc.git
+    #  ref: 7.0.0
   #app_mi_upc:
    # git:
     #  url: https://github.com/freddycalderonp1990/app_mi_upc.git

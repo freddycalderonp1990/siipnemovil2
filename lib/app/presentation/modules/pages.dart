@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
-
-import 'package:app_mi_upc/app_mi_upc.dart';
+//COMENTADO MI UPC
+//import 'package:app_mi_upc/app_mi_upc.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

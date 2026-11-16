@@ -6,7 +6,8 @@ import 'package:api_provider/core/api_config.dart';
 import 'package:api_provider/core/exceptions/exceptions.dart';
 import 'package:api_provider/core/utils/prints_msj.dart';
 import 'package:api_provider/domain/enums/enums.dart';
-import 'package:app_mi_upc/app_mi_upc.dart';
+//COMENTADO MI UPC
+//import 'package:app_mi_upc/app_mi_upc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';

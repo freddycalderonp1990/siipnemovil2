@@ -1,4 +1,5 @@
-import 'package:app_mi_upc/app_mi_upc.dart';
+//COMENTADO MI UPC
+//import 'package:app_mi_upc/app_mi_upc.dart';
 import 'package:flutter/animation.dart';
 import 'package:get/get.dart';
 
@@ -71,7 +72,8 @@ class AppPages {
 
     //agregamos las paguinas de cada app
     _pages.addAll(UserPages.pages);
-    _pages.addAll(MiUpc.getPages);
+    //COMENTADO MI UPC
+   // _pages.addAll(MiUpc.getPages);
 
     _pages.addAll(SiipneMovilPages.pages);
     return _pages;
