@@ -62,6 +62,14 @@ android {
         release {
 
             signingConfig = signingConfigs.getByName("release")
+            // Seguridad: ofuscación y reducción de código
+            isMinifyEnabled = true
+            isShrinkResources = true
+
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
         }
     }
 }

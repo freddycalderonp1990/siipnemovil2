@@ -12,6 +12,8 @@ import 'app/core/app_config.dart';
 import 'app/core/seguridades/validate_SSL.dart';
 import 'app/main_app.dart';
 import 'app/presentation/routes/app_routes.dart';
+import 'core/security/security_guard.dart';
+import 'desing_app_root.dart';
 import 'feactures/gps/presentation/bloc/gps/gps_bloc.dart';
 import 'feactures/gps/presentation/location/location_bloc.dart';
 
@@ -74,6 +76,36 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+
+  final report = await SecurityGuard.validate();
+
+  print('===== SECURITY REPORT =====');
+  print('Root: ${report.isPrivilegedAccess}');
+  print('Hooking: ${report.isRuntimeManipulated}');
+  print('Debugger: ${report.isDebuggerAttached}');
+  print('Emulador: ${report.isAnalysisEnvironment}');
+  print('Integridad: ${report.isIntegrityViolated}');
+  print('Critical: ${report.hasCriticalThreat}');
+  print('Clean: ${report.isClean}');
+  print('Threats: ${report.detectedThreats}');
+  print('===========================');
+
+  if (kReleaseMode) {
+    //VERIFICA SI LA APP TIENE ROOT
+    final securityReport = await SecurityGuard.validate();
+    String message = await SecurityGuard.getSecurityMessage();
+    if (securityReport.isPrivilegedAccess ||
+        securityReport.isRuntimeManipulated) {
+      runApp(DesingAppRoot(mensaje: message,));
+      return;
+    }
+  }
+
+
+
+
+
   HttpOverrides.global = MyHttpOverrides();
   DependencyInjectionApp();
 

@@ -36,7 +36,7 @@ class AppConfig {
       "https://play.google.com/store/apps/details?id=ecuador.policianacional.dntic.siipnemovil_v2";
   static String linkAppIos =
       dotenv.env['LINK_APP_SIIPNE_MOVIL_IOS'] ??
-      "https://apps.apple.com/ec/app/";
+      "https://apps.apple.com/us/app/siipne-m%C3%B3vil-2/id6814524639";
 
   static bool isUserGoogleOrIos = false;
   static bool activarMocks = false;
