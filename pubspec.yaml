@@ -83,12 +83,9 @@ dependencies:
   sqflite_sqlcipher: ^3.4.1 # base de datos
   flutter_secure_storage: ^10.3.1 #reemplaza SharedPreferences
 
-
   country_utils: ^0.5.3
   mobile_scanner: ^7.4.0
   cryptography: ^2.9.0
-
-
 
   api_provider:
     git:
