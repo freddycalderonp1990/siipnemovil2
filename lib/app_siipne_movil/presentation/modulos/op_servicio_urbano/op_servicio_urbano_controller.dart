@@ -3095,8 +3095,6 @@ class OpServicioUrbanoController extends GetxController {
     // ==========================================================
     if (selectVehiculo.value && dataVehiculo.isNotEmpty) {
       final bool continuar = await nuevaConsultaVehiculo();
-      // nuevaConsultaVehiculo() valida conductor contra servidor.
-      // Si NO existe conductor, NO se permite cambiar a PERSONA.
       if (!continuar || isClosed) {
         _mostrarErrorCambioConsulta();
         return;
@@ -3136,7 +3134,6 @@ class OpServicioUrbanoController extends GetxController {
     // ==========================================================
     if (selectVehiculo.value && dataVehiculo.isNotEmpty) {
       final bool continuar = await nuevaConsultaVehiculo();
-      // También valida conductor antes de permitir otro vehículo.
       if (!continuar || isClosed) {
         _mostrarErrorCambioConsulta();
         return;
@@ -3177,43 +3174,6 @@ class OpServicioUrbanoController extends GetxController {
     if (dataVehiculo.isEmpty) {
       mensajeErrorConsulta = 'No existe un vehículo consultado.';
       return false;
-    }
-    final String placa = dataVehiculo.first.datosVehiculo.data.placa
-        .trim()
-        .toUpperCase();
-    debugPrint('==========================================');
-    debugPrint('VALIDANDO VEHÍCULO ANTES DE CONTINUAR');
-    debugPrint('PLACA: $placa');
-    debugPrint('MÓDULO: ${nombreModuloActual.value}');
-    debugPrint(
-      'CONDUCTOR OBLIGATORIO: ${requiereConductorObligatorio ? 'SI' : 'NO'}',
-    );
-    debugPrint('==========================================');
-    // ==========================================================
-    // CONDUCTOR OBLIGATORIO SOLO EN OPERATIVOS PREVENTIVOS
-    // ==========================================================
-    if (requiereConductorObligatorio) {
-      final bool tieneConductor = await consultarExistenciaConductor();
-      debugPrint('==========================================');
-      debugPrint('RESULTADO VALIDACIÓN CONDUCTOR');
-      debugPrint('PLACA: $placa');
-      debugPrint('TIENE CONDUCTOR: $tieneConductor');
-      debugPrint('==========================================');
-      if (!tieneConductor) {
-        if (mensajeErrorConsulta.trim().isEmpty) {
-          mensajeErrorConsulta = placa.isEmpty
-              ? 'Debe registrar un conductor antes de realizar una nueva consulta.'
-              : 'El vehículo $placa no tiene un conductor registrado. '
-              'Debe registrar un conductor antes de realizar una nueva consulta.';
-        }
-        debugPrint('CAMBIO BLOQUEADO: OPERATIVO PREVENTIVO SIN CONDUCTOR');
-        return false;
-      }
-    } else {
-      // Para Tránsito, Metro, Migración y cualquier otro módulo el conductor
-      // puede registrarse, pero NO constituye un requisito para continuar.
-      mensajeErrorConsulta = '';
-      debugPrint('VALIDACIÓN DE CONDUCTOR OMITIDA: MÓDULO NO PREVENTIVO');
     }
     // ==========================================================
     // GUARDAR RESULTADO PRELIMINAR DEL VEHÍCULO
