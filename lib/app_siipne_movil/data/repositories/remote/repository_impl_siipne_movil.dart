@@ -146,9 +146,14 @@ class SiipneMovilRepositoryImpl extends SiipneMovilRepository {
   }
 
   @override
-  Future<ConductorVehiculo> getDatosConductorVehiculo({required ConductorVehiculoRequest request}) async {
+  Future<ConductorVehiculo?> getDatosConductorVehiculo({required ConductorVehiculoRequest request}) async {
     return await siipneMovilRemoteDataSource.getDatosConductorVehiculo(
       request: request,
     );
+  }
+
+  @override
+  Future<DatosAnt> getLicencia({required GetLicenciaRequest request}) async {
+    return await siipneMovilRemoteDataSource.getLicencia(request: request);
   }
 }

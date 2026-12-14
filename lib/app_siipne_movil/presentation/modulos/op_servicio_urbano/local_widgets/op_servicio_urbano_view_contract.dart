@@ -58,11 +58,10 @@ abstract class OpServicioUrbanoPageBase
   });
   void confirmarCerrarSesion();
   void mostrarFinalizarOperativo();
-  Widget headerFinalizar(BuildContext dialogContext);
-  Widget opcionFinalizarClave(BuildContext dialogContext);
-  Widget opcionFinalizarBiometria(BuildContext dialogContext);
   void confirmarFinalizacionDefinitiva();
   Future<void> mostrarPersonalOperativo();
+  Future<void> validarAlertasAntesFinalizar();
+  void mostrarAdvertenciaAlertasFinalizacion(ResultadosOperativo resultado);
   void dialogoPersonalOperativo(BuildContext context);
   Widget cardIntegranteOperativo({
     required Integrante integrante,
@@ -79,17 +78,9 @@ abstract class OpServicioUrbanoPageBase
     required IconData icono,
     required VoidCallback onTap,
   });
-  Widget busquedaTipoOperativo();
-  Widget cardBusqueda({
-    required String titulo,
-    required String descripcion,
-    required IconData icono,
-    required Widget child,
-  });
   Future<void> confirmarBusquedaPersona();
   Future<void> confirmarBusquedaVehiculo();
   Future<void> cerrarTeclado();
-  Future<void> mostrarPreparandoConsulta({required String tipo});
   void dialogoConfirmarBusqueda({
     required String tipo,
     required String etiqueta,

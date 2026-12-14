@@ -7,6 +7,10 @@ class SiipneMovilUseCase {
 
   SiipneMovilUseCase({required this.repository});
 
+  Future<DatosAnt> getLicencia({required GetLicenciaRequest request}) {
+    return repository.getLicencia(request: request);
+  }
+
   Future<List<DataModulo>> getModulos({
     required GetPermisosModulosRequest request,
   }) {
@@ -107,7 +111,7 @@ class SiipneMovilUseCase {
     return await repository.getDatosAntecedentes(request: request);
   }
 
-  Future<ConductorVehiculo> getDatosConductorVehiculo({
+  Future<ConductorVehiculo?> getDatosConductorVehiculo({
     required ConductorVehiculoRequest request,
   }) async {
     return await repository.getDatosConductorVehiculo(request: request);

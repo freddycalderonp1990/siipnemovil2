@@ -38,6 +38,8 @@ class MenuSiipneMovilController extends GetxController {
   late final Rx<DateTime> fechaInicio;
   late final Rx<DateTime> fechaFin;
 
+  static const int _diasRangoOperativos = 10;
+
   String mensajeErrorOperativos = '';
   String mensajeErrorPdf = '';
 
@@ -53,7 +55,7 @@ class MenuSiipneMovilController extends GetxController {
 
     final DateTime hoy = DateTime.now();
 
-    fechaInicio = DateTime(hoy.year, hoy.month, 1).obs;
+    fechaInicio = _fechaLimiteInicio(hoy).obs;
 
     fechaFin = DateTime(hoy.year, hoy.month, hoy.day).obs;
 
@@ -240,6 +242,19 @@ class MenuSiipneMovilController extends GetxController {
   // FECHAS
   // ============================================================
 
+  DateTime _fechaLimiteInicio(DateTime fecha) {
+    final DateTime limite = fecha.subtract(
+      const Duration(days: _diasRangoOperativos - 1),
+    );
+
+    return DateTime(limite.year, limite.month, limite.day);
+  }
+
+  DateTime get fechaLimiteInicio => _fechaLimiteInicio(DateTime.now());
+
+  DateTime get fechaActual =>
+      DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day);
+
   void cambiarFechaInicio(DateTime fecha) {
     fechaInicio.value = DateTime(fecha.year, fecha.month, fecha.day);
   }
@@ -267,6 +282,17 @@ class MenuSiipneMovilController extends GetxController {
   bool validarFechas() {
     mensajeErrorOperativos = '';
 
+    final DateTime limiteInicio = fechaLimiteInicio;
+    final DateTime actual = fechaActual;
+
+    if (fechaInicio.value.isBefore(limiteInicio) ||
+        fechaFin.value.isAfter(actual)) {
+      mensajeErrorOperativos =
+          'Solo puede consultar los últimos $_diasRangoOperativos días hasta la fecha actual.';
+
+      return false;
+    }
+
     if (fechaInicio.value.isAfter(fechaFin.value)) {
       mensajeErrorOperativos =
           'La fecha inicial no puede ser mayor a la fecha final.';
@@ -278,9 +304,9 @@ class MenuSiipneMovilController extends GetxController {
     final int diferenciaDias =
         fechaFin.value.difference(fechaInicio.value).inDays;
 
-    if (diferenciaDias > 10) {
+    if (diferenciaDias >= _diasRangoOperativos) {
       mensajeErrorOperativos =
-          'El rango de búsqueda no puede superar los 10 días.';
+          'El rango de búsqueda no puede superar los $_diasRangoOperativos días.';
 
       return false;
     }
@@ -363,7 +389,7 @@ class MenuSiipneMovilController extends GetxController {
 
     final DateTime hoy = DateTime.now();
 
-    fechaInicio.value = DateTime(hoy.year, hoy.month, 1);
+    fechaInicio.value = _fechaLimiteInicio(hoy);
 
     fechaFin.value = DateTime(hoy.year, hoy.month, hoy.day);
   }
@@ -521,7 +547,7 @@ class MenuSiipneMovilController extends GetxController {
   // CERRAR SESIÓN
   // ============================================================
 
-  void cerrarSesion() {
+  Future<void> cerrarSesion() async {
     if (peticionServerState.value ||
         consultandoOperativos.value ||
         descargandoPdf.value) {
@@ -535,7 +561,8 @@ class MenuSiipneMovilController extends GetxController {
     debugPrint('ID USUARIO: ${user.idGenUsuario}');
     debugPrint('==========================================');
 
-    Get.offAllNamed(AppRoutes.SPLASH_APP);
+    await OperativoPushService.instance.salirOperativo();
+    await SystemNavigator.pop();
   }
 
   // ============================================================

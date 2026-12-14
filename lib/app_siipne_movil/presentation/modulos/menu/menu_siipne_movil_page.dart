@@ -783,37 +783,76 @@ class _MenuSiipneMovilPageState extends State<MenuSiipneMovilPage> {
 
           SizedBox(
             width: double.infinity,
-            height: 43,
+            height: 48,
             child: Obx(() {
               final bool cargando = controller.consultandoOperativos.value;
 
-              return ElevatedButton.icon(
-                onPressed: cargando ? null : _buscarOperativos,
-                icon: cargando
-                    ? const SizedBox(
-                  width: 17,
-                  height: 17,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    color: Colors.white,
+              return Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  onTap: cargando ? null : _buscarOperativos,
+                  borderRadius: BorderRadius.circular(14),
+                  child: Ink(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.centerLeft,
+                        end: Alignment.centerRight,
+                        colors: cargando
+                            ? const [
+                                Color(0xFF86A8C7),
+                                Color(0xFF7297BA),
+                              ]
+                            : const [
+                                Color(0xFF195BA6),
+                                Color(0xFF0D3F78),
+                              ],
+                      ),
+                      borderRadius: BorderRadius.circular(14),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Color(0x33195BA6),
+                          blurRadius: 10,
+                          offset: Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Container(
+                          width: 30,
+                          height: 30,
+                          decoration: BoxDecoration(
+                            color: Colors.white.withOpacity(.16),
+                            borderRadius: BorderRadius.circular(9),
+                          ),
+                          child: cargando
+                              ? const Padding(
+                                  padding: EdgeInsets.all(8),
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: Colors.white,
+                                  ),
+                                )
+                              : const Icon(
+                                  Icons.search_rounded,
+                                  size: 18,
+                                  color: Colors.white,
+                                ),
+                        ),
+                        const SizedBox(width: 10),
+                        Text(
+                          cargando ? "BUSCANDO..." : "BUSCAR OPERATIVOS",
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 10,
+                            letterSpacing: .35,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                )
-                    : const Icon(Icons.search_rounded, size: 19),
-                label: Text(
-                  cargando ? "BUSCANDO..." : "BUSCAR OPERATIVOS",
-                  style: const TextStyle(
-                    fontSize: 9.5,
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF195BA6),
-                  foregroundColor: Colors.white,
-                  disabledBackgroundColor: const Color(0xFF86A8C7),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(11),
-                  ),
-                  elevation: 0,
                 ),
               );
             }),
@@ -895,8 +934,8 @@ class _MenuSiipneMovilPageState extends State<MenuSiipneMovilPage> {
     final DateTime? seleccionada = await showDatePicker(
       context: context,
       initialDate: actual,
-      firstDate: DateTime(2020, 1, 1),
-      lastDate: DateTime.now(),
+      firstDate: controller.fechaLimiteInicio,
+      lastDate: controller.fechaActual,
       helpText: inicio ? "SELECCIONE FECHA DESDE" : "SELECCIONE FECHA HASTA",
       cancelText: "CANCELAR",
       confirmText: "ACEPTAR",

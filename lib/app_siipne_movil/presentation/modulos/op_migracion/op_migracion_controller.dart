@@ -657,9 +657,11 @@ class OpMigracionController extends GetxController {
     mensajeErrorFuentesPersona = '';
     peticionServerState.value = true;
     try {
+      String consultadoPor = "${user.nombres}";
       final DataConsultaPersona resultado =
       await siipneMovilOpMigracionUseCase.consultarPersona(
         request: ConsultarPersonaRequest(
+          consultadoPor: consultadoPor,
           idOperativo: idHdrEventoActual.value,
           documento: numero,
           latitud: double.tryParse(_latitudConsulta) ?? 0,
@@ -667,6 +669,8 @@ class OpMigracionController extends GetxController {
           ip: _ipConsulta,
           idGenUsuario: user.idGenUsuario,
           idVariableResultado: idVariableResultado,
+            siglasNacionalidad:'',
+            idGenPersona:user.idGenPersona
         ),
       );
       dataPersonaComplementaria.assignAll(<DataConsultaPersona>[resultado]);
